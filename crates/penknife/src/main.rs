@@ -33,6 +33,7 @@ use app::App;
 use event::{UiEvent, async_channel};
 
 #[tokio::main]
+#[allow(deprecated)] // rustls 0.23.47 deprecates the ring provider in favour of aws-lc-rs; ring is deliberate here.
 async fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
     // Use ring as the rustls crypto provider. reqwest's `rustls-no-provider`
