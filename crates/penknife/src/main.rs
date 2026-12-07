@@ -33,7 +33,11 @@ use app::App;
 use event::{UiEvent, async_channel};
 
 #[tokio::main]
-#[allow(deprecated)] // rustls 0.23.47 deprecates the ring provider in favour of aws-lc-rs; ring is deliberate here.
+#[allow(deprecated)]
+// rustls 0.23.48 deprecates `ring::default_provider` for lacking post-quantum
+// support. ring is a deliberate choice here (reqwest uses `rustls-no-provider`
+// to keep the aws-lc-rs C library out of the tree); swapping providers is a
+// build/dependency decision, not a drop-in. Revisit if/when PQ is needed.
 async fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
     // Use ring as the rustls crypto provider. reqwest's `rustls-no-provider`
