@@ -39,6 +39,7 @@ pub struct GistClient {
 /// reqwest is built with `rustls-no-provider` to keep the heavy aws-lc-rs C
 /// library out of the dependency tree, so a provider must be installed before
 /// the first client is built; covers both the app and tests.
+#[allow(deprecated)] // rustls 0.23.47 deprecates the ring provider in favour of aws-lc-rs; ring is deliberate here.
 fn ensure_crypto_provider() {
     use std::sync::Once;
     static ONCE: Once = Once::new();
